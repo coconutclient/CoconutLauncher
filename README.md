@@ -1,81 +1,61 @@
 <div align="center">
 
-<img src="./.github/assets/hero-banner.svg" alt="Coconut Client Animated Banner" width="100%" />
+<img src="./apps/client-mod/src/main/resources/assets/coconut-client/textures/logo.png" alt="Coconut Client" width="76" />
 
-<br />
+# Coconut Client
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-white?style=for-the-badge)](./LICENSE)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.11_Fabric-white?style=for-the-badge)](#)
-[![Stack](https://img.shields.io/badge/Electron_+_Rust_Core-white?style=for-the-badge)](#)
-
-**A modern, privacy-first open-source Minecraft launcher & Fabric 1.21.11 client mod crafted with an Apple Liquid Glass interface.**
+Open-source Minecraft launcher & Fabric `1.21.11` client mod.
 
 </div>
 
 ---
 
-## Highlights
+## Overview
 
-- **Apple Liquid Glass UI**: Frosted glass panels, spring-physics tab pills, smooth inertia wheel scrolling, and subtle macOS-inspired interaction sounds.
-- **Native Rust Core (`@coconut/core`)**: Fast Minecraft instance management, Microsoft OAuth2 login, Modrinth downloads, and Java detection via N-API.
-- **3D Winterdorf Title Screen (`1.21.11`)**: Live 3D lobby world with warm sunrise lighting, hover-zoom & 360° skin rotation, native nametag with Coconut badge, and cover-tinted Spotify/media widget.
-- **Modrinth & Profile Manager**: Compact browse list with instant install animations, `.jar` drag-and-drop, live logs, screenshots viewer, and `.mrpack` export.
-- **Wardrobe & 3D Skin Viewer**: Animated 3D skin preview, Slide-to-Confirm apply control, and username/UUID/PNG skin importer.
-- **Privacy-First Diagnostics**: Opt-in first-launch consent (`ConsentModal`), PII-scrubbed Sentry error reporting, and cookieless Umami analytics.
+Coconut Client combines an **Electron + Rust (`@coconut/core`)** desktop launcher with a custom **Fabric `1.21.11`** client mod, designed around a clean frosted glass interface and low-overhead performance.
 
----
+- **Launcher**: Instance & Modrinth manager, `.jar` drag-and-drop, `.mrpack` export, live logs, 3D skin wardrobe, and Microsoft OAuth2 login.
+- **Client Mod (`1.21.11`)**: Custom title screen with live 3D lobby worlds, interactive 3D avatar preview, nametag client badges, HUD editor, and media integration.
+- **Backend API (`apps/api`)**: Lightweight Node HTTP service for remote manifests, cosmetics sync, crash reports, and Tebex webhooks.
 
-## Project Structure
+## Workspace
 
 ```text
-monkeyclient/
 ├── apps/
-│   ├── launcher/       # Electron + React + Framer Motion + Tailwind UI
-│   ├── client-mod/     # Fabric 1.21.11 client mod (3D lobby, HUD, nametag badge)
-│   └── api/            # Lightweight backend API (manifest, cosmetics, Tebex webhooks)
+│   ├── launcher/       # Electron, React, Tailwind CSS, Framer Motion
+│   ├── client-mod/     # Fabric 1.21.11 client mod (Java 21)
+│   └── api/            # Backend API (manifest, cosmetics, webhooks)
 ├── crates/
-│   └── coconut-core/   # Native Rust N-API core (auth, launcher, Modrinth)
+│   └── coconut-core/   # Rust N-API core (auth, launching, Modrinth)
 └── packages/
-    └── shared-types/   # Shared TypeScript interfaces across launcher & API
+    └── shared-types/   # Shared TypeScript definitions
 ```
 
----
+## Build from Source
 
-## Development Setup
-
-### Prerequisites
-- **Node.js** 20+
-- **Rust** (`cargo`)
-- **Java 21** (for `apps/client-mod`)
-
-### Build & Run
+Requires **Node.js 20+**, **Rust (`cargo`)**, and **Java 21**.
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Build shared types & native Rust core
 npm run build:types
 npm run build:core
-
-# 3. Build & launch the Electron launcher
 npm run build:launcher
-cd apps/launcher && npx electron .
 ```
 
-### Optional: Backend API & Client Mod
+Run the launcher:
 
 ```bash
-# Run local backend API (port 4780)
-npm run dev:api
+cd apps/launcher
+npx electron .
+```
 
-# Build Fabric 1.21.11 client mod
+Build the Fabric `1.21.11` mod:
+
+```bash
 cd apps/client-mod
 gradle build --no-daemon
 ```
 
----
-
 ## License
 
-Licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+[GPL-3.0](./LICENSE)
