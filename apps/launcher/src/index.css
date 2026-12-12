@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background-color: #06080d;
+    color: #f8fafc;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* ── Apple Light Mode Overrides ──────────────────────── */
+html[data-theme='light'] body {
+  background-color: #eef2f7;
+  color: #17181a;
+}
+
+html[data-theme='light'] .coconut-app-shell {
+  background-color: #eef2f7;
+  color: #17181a;
+}
+
+html[data-theme='light'] .apple-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(246, 248, 252, 0.72) 100%
+  );
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #17181a;
+  box-shadow:
+    0 14px 36px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme='light'] .apple-glass .text-white {
+  color: #17181a;
+}
+
+html[data-theme='light'] .apple-glass .text-slate-200,
+html[data-theme='light'] .apple-glass .text-slate-300,
+html[data-theme='light'] .apple-glass .text-slate-400 {
+  color: #475569;
+}
+
+html[data-theme='light'] h2.text-white {
+  color: #17181a;
+}
+
+html[data-style='minecraft'] .apple-glass,
+html[data-style='minecraft'] .rounded-2xl,
+html[data-style='minecraft'] .rounded-xl {
+  border-radius: 3px !important;
+}
+
+/* ── Apple Liquid Glass (Dark) ───────────────────────── */
+.apple-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  backdrop-filter: blur(28px) saturate(200%) brightness(1.14);
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.48),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    inset 1px 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.liquid-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  backdrop-filter: blur(24px) saturate(210%) brightness(1.18);
+  -webkit-backdrop-filter: blur(24px) saturate(210%) brightness(1.18);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+}
+
+.liquid-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.liquid-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(22, 27, 38, 0.72) 0%,
+    rgba(13, 16, 24, 0.78) 100%
+  );
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.overflow-y-auto,
+.overflow-auto {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}

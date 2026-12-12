@@ -1,0 +1,35 @@
+appId: dev.coconutclient.launcher
+productName: Coconut Client
+copyright: Copyright © 2026 Coconut Client
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asarUnpack:
+  - "**/*.node"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+mac:
+  category: public.app-category.games
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+linux:
+  category: Game
+  target:
+    - AppImage
+    - deb
+publish:
+  provider: github
+  owner: coconut-client
+  repo: coconut-client

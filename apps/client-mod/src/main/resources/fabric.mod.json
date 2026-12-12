@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "coconut-client",
+  "version": "${version}",
+  "name": "Coconut Client",
+  "description": "Coconut Client In-Game Menu, HUD Editor & Addon API",
+  "authors": ["Coconut Client"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.coconut.client.CoconutClientMod"
+    ]
+  },
+  "mixins": [
+    "coconut-client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21 <1.22",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

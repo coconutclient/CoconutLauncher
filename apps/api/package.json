@@ -1,0 +1,19 @@
+{
+  "name": "@coconut/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coconut Client Backend API (Manifest, Cosmetics, Tebex Webhooks, Crash Reports)",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "npm run build && node dist/server.js"
+  },
+  "dependencies": {
+    "@coconut/shared-types": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "typescript": "^5.7.2"
+  }
+}

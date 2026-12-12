@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Coconut Client Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06080d" />
+      <stop offset="50%" stop-color="#0c1220" />
+      <stop offset="100%" stop-color="#080b12" />
+    </linearGradient>
+
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="glassCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.10" />
+    </linearGradient>
+
+    <linearGradient id="shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <clipPath id="cardClip">
+      <rect x="110" y="42" width="980" height="236" rx="32" />
+    </clipPath>
+  </defs>
+
+  <!-- Base Dark Canvas -->
+  <rect width="1200" height="320" rx="20" fill="url(#bgGrad)" />
+
+  <!-- Animated Ambient Orbs -->
+  <circle cx="280" cy="110" r="210" fill="url(#orb1)">
+    <animate attributeName="cx" values="280;340;280" dur="10s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="110;150;110" dur="10s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="920" cy="210" r="220" fill="url(#orb2)">
+    <animate attributeName="cx" values="920;860;920" dur="12s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="210;170;210" dur="12s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Subtle Floating Snow/Frost Motes -->
+  <circle cx="190" cy="70" r="2" fill="#ffffff" opacity="0.45">
+    <animate attributeName="cy" values="70;260;70" dur="9s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.15;0.55;0.15" dur="9s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="1010" cy="240" r="2.5" fill="#ffffff" opacity="0.4">
+    <animate attributeName="cy" values="240;60;240" dur="11s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.1;0.5;0.1" dur="11s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="610" cy="55" r="1.8" fill="#ffffff" opacity="0.35">
+    <animate attributeName="cy" values="55;265;55" dur="13s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Apple Liquid Glass Card -->
+  <rect x="110" y="42" width="980" height="236" rx="32" fill="url(#glassCard)" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2" />
+
+  <!-- Specular Shimmer Sweep -->
+  <g clip-path="url(#cardClip)">
+    <rect x="-350" y="0" width="280" height="320" fill="url(#shimmer)" transform="skewX(-20)">
+      <animate attributeName="x" values="-350;1350" dur="5.5s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <!-- Minimalist Coconut Emblem -->
+  <g transform="translate(600, 102)">
+    <circle cx="0" cy="0" r="26" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2" />
+    <circle cx="0" cy="0" r="15" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" />
+    <circle cx="-4" cy="-4" r="4" fill="#ffffff" fill-opacity="0.85" />
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="600" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8" fill="#ffffff">
+    Coconut Client
+  </text>
+  <text x="600" y="202" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#cbd5e1">
+    Apple Liquid Glass Launcher  •  Native Rust Core  •  Fabric 1.21.11
+  </text>
+
+  <!-- Bottom Pill Badges -->
+  <g transform="translate(365, 224)">
+    <rect x="0" y="0" width="142" height="28" rx="14" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.18" />
+    <text x="71" y="18" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="600" fill="#f8fafc">Open Source</text>
+
+    <rect x="156" y="0" width="156" height="28" rx="14" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.18" />
+    <text x="234" y="18" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="600" fill="#f8fafc">Minecraft 1.21.11</text>
+
+    <rect x="326" y="0" width="144" height="28" rx="14" fill="#ffffff" fill-opacity="0.92" />
+    <text x="398" y="18" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Liquid Glass UI</text>
+  </g>
+</svg>

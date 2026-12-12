@@ -1,0 +1,25 @@
+{
+  "name": "coconut-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coconut Client - Minecraft Launcher (Electron + Rust) & Fabric Client Mod",
+  "workspaces": [
+    "packages/*",
+    "apps/api",
+    "apps/launcher"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@coconut/api run dev",
+    "build:api": "npm --workspace=@coconut/api run build",
+    "dev:launcher": "npm --workspace=@coconut/launcher run dev",
+    "build:core": "npm --workspace=@coconut/core run build",
+    "build:types": "npm --workspace=@coconut/shared-types run build",
+    "build:launcher": "npm --workspace=@coconut/launcher run build",
+    "dist:launcher": "npm --workspace=@coconut/launcher run dist",
+    "typecheck": "npm run build:types && npm --workspace=@coconut/launcher run typecheck",
+    "test:rust": "cargo test --workspace"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

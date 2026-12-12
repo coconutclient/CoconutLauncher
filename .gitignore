@@ -1,0 +1,25 @@
+# Node / Electron
+node_modules/
+dist/
+dist-electron/
+release/
+*.tsbuildinfo
+
+# Rust
+target/
+*.node
+!crates/coconut-core/npm/**
+
+# Java / Gradle
+.gradle-dist/
+apps/client-mod/.gradle/
+apps/client-mod/build/
+apps/client-mod/run/
+
+# Logs & local data
+*.log
+apps/api/data/
+.env
+.env.local
+.DS_Store
+Thumbs.db
